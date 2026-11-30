@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Large-print Oregon books: road trips, lost restaurants and recipes · Oregon Back Roads</title>
-<meta name="description" content="Three large-print books from the Oregon Back Roads channel: 12 road trips with 37 places to eat, 18 lost Oregon restaurants with 23 recipes, and 30 classic home recipes. All three for $29.99.">
+<title>3 large-print Oregon eBooks: road trips, lost restaurants and recipes · Oregon Back Roads</title>
+<meta name="description" content="3 large-print eBooks from the Oregon Back Roads channel: 12 road trips with 37 places to eat, 18 lost Oregon restaurants with 23 recipes, and 30 classic home recipes. All three for $29.99.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oregonbackroadsguides.netlify.app/">
-<meta property="og:title" content="Large-print books for the Oregon you love">
+<meta property="og:title" content="3 large-print eBooks for the Oregon you love">
 <meta property="og:description" content="12 road trips with 37 places to eat, 18 lost Oregon restaurants with 23 recipes, and 30 classic home recipes. All three for $29.99.">
 <meta property="og:image" content="https://oregonbackroadsguides.netlify.app/img/opt/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -90,23 +90,21 @@ section{padding:44px 0}
 .play{position:relative;flex:none;width:24px;height:17px;margin-right:8px;border-radius:4px;background:#D9302A}
 .play:after{content:"";position:absolute;left:9px;top:4.5px;border-left:7px solid #fff;border-top:4px solid transparent;border-bottom:4px solid transparent} /* drawn, not "▶": iPhones may show that as a blue emoji */
 .hero h1{font-size:clamp(27px,8.2vw,32px);line-height:1.08;margin:0 0 10px} /* two lines from 360 to 390 px wide */
-.checks{list-style:none;margin:0 0 16px;padding:0;font-size:17.5px;line-height:1.4}
-.checks li{position:relative;padding-left:24px;margin:3px 0}
-.checks li:before{content:"✓";position:absolute;left:0;color:var(--fir2);font-weight:700}
+/* the three eBooks side by side and numbered, so nobody mistakes the set for one book */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:0 0 16px;padding:10px 0 0}
+.trio li{text-align:center}
+.cv{position:relative;display:block;max-width:120px;margin:0 auto}
+.cv img{width:100%;aspect-ratio:360/466;object-fit:cover;object-position:left;border-radius:2px;box-shadow:0 4px 12px rgba(40,30,20,.3)} /* same height for all three (the Kitchen cover is a bit wider) */
+.n{position:absolute;top:-10px;left:-6px;width:30px;height:30px;border-radius:50%;background:var(--ochre);color:#21180F;font:700 17px/30px "Zilla Slab",serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.trio b{display:block;margin-top:8px;font-family:"Zilla Slab",serif;font-size:16px;line-height:1.25;color:var(--fir)}
 .offer{background:var(--fir);color:var(--cream);border-radius:12px;padding:16px 16px 4px}
-.offer-row{display:flex;align-items:center;margin-bottom:14px}
-.offer-row .fan{margin-right:12px}
 .offer .kick,.setbox .kick{color:var(--gold-on-dark)}
 .offer .kick{font-size:14px;letter-spacing:.05em;margin:0}
 .price{margin:4px 0 0;font-family:"Zilla Slab",serif;line-height:1.05}
+.hero .price{margin-bottom:14px}
 .price b{font-size:36px;color:#FBF4E4}
 .price s{font-size:16px;font-weight:500;color:#D9CDB3;margin-left:4px}
 .math{margin:6px 0 0;font-size:16.5px;line-height:1.35;color:#E8DEC8}
-.fan{position:relative;flex:none;width:150px;height:128px}
-.fan img{position:absolute;top:14px;width:74px;border-radius:2px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.fan img:nth-child(1){left:0;transform:rotate(-9deg)}
-.fan img:nth-child(2){left:74px;transform:rotate(9deg)}
-.fan img:nth-child(3){left:35px;top:2px;width:80px;z-index:2}
 /* Netlify's free plan pins a badge over the bottom-right corner: on the first phone screen only the
    trust list (short, left-aligned lines) may reach that corner; the singles link sits inside the offer box. */
 .trust{list-style:none;margin:12px 0 0;padding:0;font-size:17px;color:var(--bark)}
@@ -166,6 +164,8 @@ section{padding:44px 0}
 .setbox h2{color:#FBF4E4}
 .setbox p{color:#EFE6D2}
 .setbox .math{margin:6px 0 16px}
+.setbox .trio{width:100%;max-width:420px;margin:0}
+.setbox .trio b{color:#FBF4E4}
 
 /* exit window */
 dialog{width:calc(100% - 32px);max-width:460px;padding:0;border:0;border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -196,26 +196,15 @@ footer a{color:var(--cream)}
 
 @media (max-width:389px){
   .hero{padding-top:14px}
-  .offer-row{margin-bottom:10px}
-  /* smaller fan so "One by one: $46.98" stays on one line next to it (iPhone SE/mini are 375 px wide) */
-  .fan{width:128px;height:112px}
-  .fan img{width:64px;top:12px}
-  .fan img:nth-child(2){left:64px}
-  .fan img:nth-child(3){left:30px;width:68px}
 }
 @media (max-width:359px){
   .brand span{display:none}
   .hero{padding-top:10px}
   .yt{white-space:normal;margin-bottom:8px}
-  .offer-row .fan{display:none} /* no room beside the price here; the covers follow right below */
   .hero h1{font-size:25px}
-  .checks{font-size:16.5px;margin-bottom:10px}
+  .trio{gap:10px;margin-bottom:12px}
   .trust{font-size:16px}
   .offer{padding:14px 14px 22px} /* also pushes "Card or PayPal" below the first screen, clear of the Netlify badge */
-  .fan{width:112px;height:100px}
-  .fan img{width:56px;top:12px}
-  .fan img:nth-child(2){left:56px}
-  .fan img:nth-child(3){left:27px;width:60px}
   .price b{font-size:32px}
 }
 @media (min-width:860px){
@@ -233,12 +222,11 @@ footer a{color:var(--cream)}
   .trust{grid-area:trust;display:flex;flex-wrap:wrap;font-size:18px}
   .trust li{margin:0 18px 4px 0}
   .hero h1{font-size:clamp(40px,4.6vw,56px);margin-bottom:16px}
-  .checks{font-size:21px}
+  .trio{gap:22px;margin-top:8px}
+  .cv{max-width:150px}
+  .n{width:38px;height:38px;font-size:21px;line-height:38px;top:-12px;left:-10px}
+  .trio b{font-size:19px}
   .offer .kick{font-size:15px}
-  .fan{width:260px;height:220px}
-  .fan img{width:128px;top:22px}
-  .fan img:nth-child(2){left:128px}
-  .fan img:nth-child(3){left:61px;top:2px;width:138px}
   .price b{font-size:46px}
   .price s{font-size:20px}
   .math{font-size:17px}
@@ -252,7 +240,7 @@ footer a{color:var(--cream)}
   .swipe{display:none}
   .samples{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;margin:0;padding:0;gap:22px}
   .features{grid-template-columns:repeat(3,1fr);gap:26px 34px}
-  .setbox{grid-template-columns:300px 1fr;justify-items:start;text-align:left;padding:34px 38px;gap:38px;align-items:center}
+  .setbox{grid-template-columns:420px 1fr;justify-items:start;text-align:left;padding:34px 38px;gap:38px;align-items:center}
   .final-singles{grid-template-columns:repeat(3,1fr);max-width:980px}
 }
 </style>
@@ -268,26 +256,16 @@ footer a{color:var(--cream)}
   <div class="hero-copy">
     <p class="yt"><span class="play" aria-hidden="true"></span>From the Oregon Back Roads channel</p>
     <h1>Large-print books for the Oregon you love</h1>
-    <ul class="checks">
-      <li>12 road trips with 37 places to eat</li>
-      <li>18 lost restaurants, 23 recipes</li>
-      <li>30 classic Oregon home recipes</li>
+    <ul class="trio">
+      <li><span class="cv"><img src="img/opt/cover-roadtrip.jpg" width="360" height="466" alt="Cover of The Oregon Road Trip Guide"><span class="n" aria-hidden="true">1</span></span><b>12 road trips</b></li>
+      <li><span class="cv"><img src="img/opt/cover-cookbook.jpg" width="360" height="466" alt="Cover of The Lost Oregon Restaurants Cookbook"><span class="n" aria-hidden="true">2</span></span><b>18 lost restaurants</b></li>
+      <li><span class="cv"><img src="img/opt/cover-kitchen.jpg" width="360" height="450" alt="Cover of The Oregon Kitchen Guide"><span class="n" aria-hidden="true">3</span></span><b>30 home recipes</b></li>
     </ul>
   </div>
   <div class="offer">
-    <div class="offer-row">
-      <div class="fan" role="img" aria-label="Covers of the three books">
-        <img src="img/opt/cover-kitchen.jpg" width="360" height="450" alt="">
-        <img src="img/opt/cover-cookbook.jpg" width="360" height="466" alt="">
-        <img src="img/opt/cover-roadtrip.jpg" width="360" height="466" alt="">
-      </div>
-      <div>
-        <p class="kick">Save $16.99</p>
-        <p class="price"><b>$29.99</b> <s><span class="sr">Regular price: </span>$46.98</s></p>
-        <p class="math">One by one: $46.98<br>All three: $29.99</p>
-      </div>
-    </div>
-    <a class="btn gold block" href="#" data-offer="box" data-pos="hero" data-hero-cta>Get all three books</a>
+    <p class="kick">3 eBooks · save $16.99</p>
+    <p class="price"><b>$29.99</b> <s><span class="sr">Regular price: </span>$46.98</s></p>
+    <a class="btn gold block" href="#" data-offer="box" data-pos="hero" data-hero-cta>Get all 3 eBooks</a>
     <a class="more" href="#books" data-track="see-singles">Or buy just one, from $14.99 ↓</a>
     <a class="more" href="#free-recipes" data-track="see-free" hidden>Or get your 5 free recipes ↓</a>
   </div>
@@ -436,18 +414,18 @@ footer a{color:var(--cream)}
 
 <section id="box" class="alt"><div class="wrap">
   <div class="setbox">
-    <div class="fan" role="img" aria-label="Covers of the three books">
-      <img src="img/opt/cover-kitchen.jpg" width="360" height="450" alt="" loading="lazy">
-      <img src="img/opt/cover-cookbook.jpg" width="360" height="466" alt="" loading="lazy">
-      <img src="img/opt/cover-roadtrip.jpg" width="360" height="466" alt="" loading="lazy">
-    </div>
+    <ul class="trio">
+      <li><span class="cv"><img src="img/opt/cover-roadtrip.jpg" width="360" height="466" alt="" loading="lazy"><span class="n" aria-hidden="true">1</span></span><b>The Road Trip Guide</b></li>
+      <li><span class="cv"><img src="img/opt/cover-cookbook.jpg" width="360" height="466" alt="" loading="lazy"><span class="n" aria-hidden="true">2</span></span><b>The Lost Restaurants Cookbook</b></li>
+      <li><span class="cv"><img src="img/opt/cover-kitchen.jpg" width="360" height="450" alt="" loading="lazy"><span class="n" aria-hidden="true">3</span></span><b>The Kitchen Guide</b></li>
+    </ul>
     <div>
       <p class="kick">Best value</p>
-      <h2>All three books for $29.99</h2>
+      <h2>All 3 eBooks for $29.99</h2>
       <p>222 large-print pages: 12 road trips with 37 places to eat, 18 lost restaurants with 23 recipes, and 30 classic home recipes. One payment, three PDFs, instant download.</p>
       <p class="price"><b>$29.99</b> <s><span class="sr">Regular price: </span>$46.98</s></p>
       <p class="math">One by one: $46.98 · All three: $29.99</p>
-      <a class="btn gold" href="#" data-offer="box" data-pos="box">Get all three books</a>
+      <a class="btn gold" href="#" data-offer="box" data-pos="box">Get all 3 eBooks</a>
     </div>
   </div>
   <p class="fine center" style="margin-top:16px">Already have one of the books? You can still buy the others one at a time.</p>
@@ -463,14 +441,14 @@ footer a{color:var(--cream)}
   <details data-faq="outside"><summary>I don't live in Oregon anymore. Will the recipes work?</summary><p>Yes. Every recipe uses ingredients from a regular grocery store, and anything that's hard to find outside Oregon, like marionberries or Dungeness crab, comes with a swap.</p></details>
   <details data-faq="open"><summary>Are the restaurants in the Road Trip Guide still open?</summary><p>Every place was confirmed open in November 2026 by two independent sources, and each one shows that date. Small-town places change hours with the seasons and sometimes close, so the guide tells you to call ahead. If you find one that has closed, write to us and we'll fix it in the next update.</p></details>
   <details data-faq="printed"><summary>Is this a printed book?</summary><p>No, it's a digital PDF. You're welcome to print it for your own use.</p></details>
-  <details data-faq="box"><summary>What's in the set of three?</summary><p>All three books as three separate PDF files: The Oregon Road Trip Guide, The Lost Oregon Restaurants Cookbook and The Oregon Kitchen Guide, for $29.99 instead of $46.98. Five of the Kitchen Guide's recipes also appear in the Cookbook.</p></details>
+  <details data-faq="box"><summary>What's in the set of 3 eBooks?</summary><p>Three separate PDF files: The Oregon Road Trip Guide, The Lost Oregon Restaurants Cookbook and The Oregon Kitchen Guide, for $29.99 instead of $46.98. Five of the Kitchen Guide's recipes also appear in the Cookbook.</p></details>
   <details data-faq="refund"><summary>What if it's not for me?</summary><p>You have 7 days to ask for a full refund through Hotmart, no questions asked.</p></details>
 </div></section>
 
 <section class="final"><div class="wrap">
   <h2>The back roads are waiting</h2>
-  <p class="lead">All three large-print books for $29.99. Instant download.</p>
-  <a class="btn gold" href="#" data-offer="box" data-pos="final">Get all three books</a>
+  <p class="lead">All 3 large-print eBooks for $29.99. Instant download.</p>
+  <a class="btn gold" href="#" data-offer="box" data-pos="final">Get all 3 eBooks</a>
   <p class="or">Or just one:</p>
   <div class="final-singles">
     <a class="btn ghost" href="#" data-offer="roadtrip" data-pos="final">The Road Trip Guide · $14.99</a>
@@ -491,8 +469,8 @@ footer a{color:var(--cream)}
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
     <p class="kick">Before you go</p>
     <h2 id="exit-title">Take the back roads home with you</h2>
-    <p>Three large-print books, 222 pages, instant PDF download and a full refund within 7 days.</p>
-    <a class="btn gold block" href="#" data-offer="box" data-pos="exit">Get all three · $29.99</a>
+    <p>3 large-print eBooks, 222 pages, instant PDF download and a full refund within 7 days.</p>
+    <a class="btn gold block" href="#" data-offer="box" data-pos="exit">Get all 3 eBooks · $29.99</a>
     <button class="linkbtn" type="button" id="exit-free" data-track="exit-free">Not ready? Get 5 free recipes by email</button>
   </div>
 </dialog>
